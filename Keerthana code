@@ -1,0 +1,125 @@
+const express = require("express");
+
+const mongoose = require("mongoose");
+
+const cors = require("cors");
+
+const bodyParser = require("body-parser"); const productRoutes = require("./routes/
+
+product Routes");
+
+const app express();
+
+app.use(cors());
+
+app.use(bodyParser.json());
+
+// MongoDB Connection
+
+mongoose
+
+.connect("mongodb://localhost:27017/productCatalogDB") .then(() => console.log(" MongoDB connected")) .catch((err) => console.error("X MongoDB connection failed:", err));
+
+// Routes
+
+app.use("/api/products", product Routes);
+
+const PORT = 5000;
+
+app.listen(PORT, () => console.log( Server running on port ${PORT}'));
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Product Catalog</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<h1> Product Catalog</h1>
+
+<input type="text" id="search" placeholder="Search
+
+product...">
+
+<div id="product-list"></div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>body {
+
+font-family: Arial, sans-serif; }
+
+background: #f8f9fa;
+
+padding: 20px;
+
+h1 {
+
+}
+
+text-align: center;
+
+color: #333;
+
+#search {
+
+}
+
+display: block;
+
+margin: 10px auto;
+
+padding: 10px;
+
+width: 300px;
+
+#product-list {
+
+display: grid;
+
+grid-template-columns: repeat(auto-fit,
+
+minmax(250px, 1fr));
+
+gap: 15px;
+
+margin-top: 20px;
+
+}
+
+}
+
+product-card {
+
+background: white;
+
+border-radius: 10px;
+
+padding: 15px;
+
+box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+
+text-align: center;
+
+.product-card img {
+
+}
+
+width: 100%;
+
+height: 150px;
+
+object-fit: cover;
+
+border-radius: 8px;
